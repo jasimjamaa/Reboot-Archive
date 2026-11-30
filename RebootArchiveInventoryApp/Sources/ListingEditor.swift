@@ -29,6 +29,8 @@ struct ListingEditor: View {
     @State private var listingPreviewURL: URL?
     @State private var saving = false
     @State private var editorError: String?
+    @State private var showArchiveSheet = false
+    @State private var showUnarchiveConfirmation = false
 
     enum PickerKind: String, Identifiable { case cover, photos, report; var id: String { rawValue } }
     var record: [String: Any]? { let source = loaded ?? listing; return (source?["listing"] as? [String: Any]) ?? source }
@@ -53,6 +55,23 @@ struct ListingEditor: View {
                     }
                 }
                 GroupBox("Description") { TextEditor(text: $description).frame(minHeight: 130) }
+                if let existingID {
+                    GroupBox("Listing controls") {
+                        HStack {
+                            if record?["Archived"] as? Bool == true {
+                                Button("Unarchive listing") { showUnarchiveConfirmation = true }
+                            } else {
+                                let active = record?["Active"] as? Bool ?? false
+                                Button(active ? "Hide listing" : "Make listing visible") {
+                                    Task { await store.setVisibility(existingID, active: !active) }
+                                }
+                                Button("Archive listing", role: .destructive) { showArchiveSheet = true }
+                            }
+                            Spacer()
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
                 GroupBox("Media") {
                     MediaRow(title: "Cover photograph") {
                         if let existingCover { mediaTile(existingCover, removable: true) }
@@ -83,13 +102,30 @@ struct ListingEditor: View {
             .navigationTitle(existingID ?? "New product")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                if let existingID { ToolbarItem { Button("Preview") { previewListing(existingID) } } }
+                if let existingID {
+                    ToolbarItem { Button("Preview") { previewListing(existingID) } }
+                }
                 ToolbarItem(placement: .confirmationAction) { Button(existingID == nil ? "Create" : "Done") { Task { await save() } }.disabled(saving || title.isEmpty || model.isEmpty) }
             }
             .onAppear { if let listing { loaded = listing; populate(listing) } }
             .sheet(isPresented: Binding(get: { quickLookItem != nil }, set: { if !$0 { quickLookItem = nil } })) { if let item = quickLookItem { QuickLookSheet(item: item) } }
             .sheet(isPresented: Binding(get: { listingPreviewURL != nil }, set: { if !$0 { listingPreviewURL = nil } })) { if let url = listingPreviewURL { ListingPagePreview(pageURL: url, repositoryURL: store.repository) } }
             .alert("Media could not be added", isPresented: Binding(get: { editorError != nil }, set: { if !$0 { editorError = nil } })) { Button("OK", role: .cancel) {} } message: { Text(editorError ?? "") }
+            .sheet(isPresented: $showArchiveSheet) {
+                if let id = existingID {
+                    ArchiveListingSheet(listing: ListingSummary(["Product ID": id, "Title": title])) { soldDate, salePrice in
+                        Task { await store.archive(id, soldDate: soldDate, salePrice: salePrice); dismiss() }
+                    }
+                }
+            }
+            .alert("Unarchive listing?", isPresented: $showUnarchiveConfirmation) {
+                Button("Unarchive") {
+                    if let id = existingID { Task { await store.unarchive(id); dismiss() } }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This returns the listing to Inventory as inactive. It will not become visible until you make it visible.")
+            }
         }.frame(minWidth: 680, minHeight: 700)
     }
 

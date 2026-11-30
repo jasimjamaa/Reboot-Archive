@@ -20,7 +20,7 @@ struct ActivityState { let title: String; var details: String }
     @AppStorage("repositoryBookmark") private var repositoryBookmark = Data()
     @Published var repository = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
     @Published var repositoryValid = false; @Published var listings: [ListingSummary] = []; @Published var dashboard: Dashboard?; @Published var audit: Audit?
-    @Published var showEditor = false; @Published var editorListing: [String: Any]?; @Published var showPushSheet = false; @Published var previewURL: URL?; @Published var showingProgress = false; @Published var activity: ActivityState?; @Published var showingMessage = false; @Published var message = ""; @Published var publishStatus = ""; @Published var pushing = false
+    @Published var showEditor = false; @Published var editorListing: [String: Any]?; @Published var showPushSheet = false; @Published var previewURL: URL?; @Published var showingProgress = false; @Published var activity: ActivityState?; @Published var showingMessage = false; @Published var message = ""; @Published var publishStatus = ""; @Published var pushing = false; @Published var selectedListingID: String?; @Published var showRegenerateConfirmation = false; @Published var logEntries: [String] = []; @Published var selectedSection: AppSection? = .overview
     init() { var stale = false; if !repositoryBookmark.isEmpty, let resolved = try? URL(resolvingBookmarkData: repositoryBookmark, bookmarkDataIsStale: &stale) { repository = resolved } }
     func selectRepository(_ result: Result<URL, Error>) { guard case .success(let url) = result else { return }; guard url.startAccessingSecurityScopedResource() else { return }; defer { url.stopAccessingSecurityScopedResource() }; repository = url; repositoryBookmark = (try? url.bookmarkData()) ?? Data(); Task { await reload() } }
     func reload() async { do { repositoryValid = true; let inventory = try await Backend.shared.call(repository: repository, operation: "listInventory"); listings = (inventory["listings"] as? [[String: Any]] ?? []).map(ListingSummary.init); dashboard = Dashboard(try await Backend.shared.call(repository: repository, operation: "dashboard")) } catch { repositoryValid = false; present(error) } }
@@ -34,8 +34,40 @@ struct ActivityState { let title: String; var details: String }
         }
         previewURL = page
     }
-    func publish(_ id: String? = nil) async { startActivity("Regenerating website", "Starting Python publishing backend…"); await Task.yield(); do { var payload: [String: Any] = [:]; if let id { payload["productId"] = id }; let output = try await Backend.shared.call(repository: repository, operation: "regenerate", payload: payload); publishStatus = "Published \(output["count"] ?? 0) listing(s)."; finishActivity("Published \(output["count"] ?? 0) listing(s)."); await reload() } catch { failActivity(error) } }
-    func runAudit() async { startActivity("Auditing inventory", "Checking listing JSON, media, and generated pages…"); await Task.yield(); do { audit = Audit(try await Backend.shared.call(repository: repository, operation: "audit")); finishActivity("Audit completed.") } catch { failActivity(error) } }
+    func setVisibility(_ id: String, active: Bool) async {
+        await updateListingState(operation: "setVisibility", payload: ["productId": id, "active": active])
+    }
+    func toggleSelectedListingVisibility() {
+        guard let id = selectedListingID, let listing = listings.first(where: { $0.id == id }) else { return }
+        guard !listing.archived else {
+            present(BackendError.response("Archived listings cannot be made visible. Unarchive the listing first."))
+            return
+        }
+        Task { await setVisibility(id, active: !listing.active) }
+    }
+    func archive(_ id: String, soldDate: Date, salePrice: String) async {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withFullDate]
+        await updateListingState(
+            operation: "archiveListing",
+            payload: ["productId": id, "soldDate": formatter.string(from: soldDate), "salePrice": salePrice]
+        )
+    }
+    func unarchive(_ id: String) async {
+        await updateListingState(operation: "unarchiveListing", payload: ["productId": id])
+    }
+    private func updateListingState(operation: String, payload: [String: Any]) async {
+        do {
+            _ = try await Backend.shared.call(repository: repository, operation: operation, payload: payload)
+            log("Completed \(operation) for \(payload["productId"] as? String ?? "listing").")
+            await reload()
+        } catch {
+            log("\(operation) failed: \(error.localizedDescription)")
+            present(error)
+        }
+    }
+    func publish(_ id: String? = nil) async { let target = id.map { "listing \($0)" } ?? "entire website"; log("Regenerating \(target)."); startActivity("Regenerating website", "Starting Python publishing backend…"); await Task.yield(); do { var payload: [String: Any] = [:]; if let id { payload["productId"] = id }; let output = try await Backend.shared.call(repository: repository, operation: "regenerate", payload: payload); publishStatus = "Published \(output["count"] ?? 0) listing(s)."; log(publishStatus); finishActivity("Published \(output["count"] ?? 0) listing(s)."); await reload() } catch { log("Publishing failed: \(error.localizedDescription)"); failActivity(error) } }
+    func runAudit() async { log("Starting inventory audit."); startActivity("Auditing inventory", "Checking listing JSON, media, and generated pages…"); await Task.yield(); do { audit = Audit(try await Backend.shared.call(repository: repository, operation: "audit")); log("Inventory audit completed."); finishActivity("Audit completed.") } catch { log("Inventory audit failed: \(error.localizedDescription)"); failActivity(error) } }
     func showBackups() async { do { let data = try await Backend.shared.call(repository: repository, operation: "backups"); message = "Backups:\n" + ((data["backups"] as? [String]) ?? []).joined(separator: "\n"); showingMessage = true } catch { present(error) } }
     func pushToGitHub(message commitMessage: String) async {
         guard !commitMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
@@ -47,17 +79,25 @@ struct ActivityState { let title: String; var details: String }
         do {
             let output = try Backend.shared.gitPush(repository: repository, commitMessage: commitMessage)
             publishStatus = "Pushed to GitHub Pages.\n\(output)"
+            log("Pushed to GitHub Pages.")
             finishActivity(output)
             await reload()
-        } catch { failActivity(error) }
+        } catch { log("GitHub Pages push failed: \(error.localizedDescription)"); failActivity(error) }
     }
-    func pullFromGitHub() async { startActivity("Pulling from GitHub Pages", "git pull"); await Task.yield(); do { let output = try Backend.shared.gitPull(repository: repository); publishStatus = "Pulled from GitHub Pages.\n\(output)"; finishActivity(output); await reload() } catch { failActivity(error) } }
+    func pullFromGitHub() async { log("Pulling from GitHub Pages."); startActivity("Pulling from GitHub Pages", "git pull"); await Task.yield(); do { let output = try Backend.shared.gitPull(repository: repository); publishStatus = "Pulled from GitHub Pages.\n\(output)"; log("Pulled from GitHub Pages."); finishActivity(output); await reload() } catch { log("GitHub Pages pull failed: \(error.localizedDescription)"); failActivity(error) } }
     func startActivity(_ title: String, _ details: String) { activity = ActivityState(title: title, details: details) }
     func finishActivity(_ details: String) { activity = nil; publishStatus = publishStatus.isEmpty ? details : publishStatus }
     func failActivity(_ error: Error) { activity = nil; present(error) }
     func present(_ error: Error) { message = error.localizedDescription; showingMessage = true }
+    func log(_ entry: String) {
+        let timestamp = Date.now.formatted(date: .omitted, time: .standard)
+        logEntries.append("[\(timestamp)] \(entry)")
+    }
 }
-extension Notification.Name { static let openListing = Notification.Name("openListing") }
+extension Notification.Name {
+    static let openListing = Notification.Name("openListing")
+    static let focusInventorySearch = Notification.Name("focusInventorySearch")
+}
 
 enum BackendError: LocalizedError { case response(String), timeout; var errorDescription: String? { switch self { case .response(let message): message; case .timeout: "The Python backend did not finish within 30 seconds." } } }
 @MainActor final class Backend {

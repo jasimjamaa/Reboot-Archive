@@ -192,6 +192,22 @@ class InventoryBackend:
             updates["Sale price (in GBP)"] = self._normalise_price(sale_price)
         return self.update_listing(product_id, updates)
 
+    def unarchive_listing(self, product_id: str) -> dict[str, Any]:
+        """Return an archived listing to the inactive inventory."""
+        data = self._read_listing(product_id)
+        if not data.get("Archived"):
+            raise InventoryError("Only archived listings can be unarchived.")
+        return self.update_listing(
+            product_id,
+            {
+                "Archived": False,
+                "Active": False,
+                "Status": "available",
+                "Date sold": None,
+                "Sale price (in GBP)": None,
+            },
+        )
+
     def add_media(self, product_id: str, cover: str | None, images: list[str], report: str | None) -> dict[str, Any]:
         self._backup(f"before-media-{product_id}")
         data = self._read_listing(product_id)
