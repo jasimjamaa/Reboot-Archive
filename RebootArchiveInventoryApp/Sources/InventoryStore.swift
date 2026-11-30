@@ -83,11 +83,33 @@ enum BackendError: LocalizedError { case response(String), timeout; var errorDes
         guard FileManager.default.fileExists(atPath: repository.appendingPathComponent(".git").path) else {
             throw BackendError.response("The selected folder is not a Git repository.")
         }
+        guard let authorName = gitConfiguration("user.name", repository: repository),
+              let authorEmail = gitConfiguration("user.email", repository: repository),
+              !authorName.isEmpty,
+              !authorEmail.isEmpty else {
+            throw BackendError.response(
+                "Git author details are not configured. In Terminal, run: git config --global user.name \"Your Name\" and git config --global user.email \"you@example.com\"."
+            )
+        }
         var output: [String] = []
         for arguments in [["add", "."], ["commit", "-m", commitMessage], ["push"]] {
             output.append(try runGit(arguments: arguments, repository: repository))
         }
         return output.filter { !$0.isEmpty }.joined(separator: "\n")
+    }
+    private func gitConfiguration(_ key: String, repository: URL) -> String? {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/git")
+        process.arguments = ["config", "--get", key]
+        process.currentDirectoryURL = repository
+        let stdout = Pipe()
+        process.standardOutput = stdout
+        process.standardError = Pipe()
+        do { try process.run() } catch { return nil }
+        process.waitUntilExit()
+        guard process.terminationStatus == 0 else { return nil }
+        return String(decoding: stdout.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
     }
     private func runGit(arguments: [String], repository: URL) throws -> String {
         let process = Process()
