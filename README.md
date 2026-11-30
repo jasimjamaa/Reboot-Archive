@@ -55,22 +55,64 @@ The manager presents an interactive menu with these options:
 8. Regenerate a listing page from its saved data.
 9. Exit.
 
-## macOS inventory application
+## macOS inventory app
 
-`RebootArchiveInventoryApp/` contains the native SwiftUI management app. It is
-a development Swift package, so it can be opened directly in Xcode or built
-from Terminal with `swift build --package-path RebootArchiveInventoryApp`.
-Choose the Reboot Archive repository in **Settings**; the app validates the
-marker-protected website pages before it enables operations.
+`RebootArchiveInventoryApp/` is a native macOS SwiftUI app for maintaining the
+archive without using the terminal menus. It works with the same listing data
+and publishing process as `inventory_manager.py`: `listing.json` remains the
+source of truth, and generated listing pages and catalogue grids are rebuilt
+from it.
 
-The app uses `inventory_api.py` as a JSON-lines process interface, documented
-in [BACKEND_INTERFACE.md](BACKEND_INTERFACE.md). It does not parse terminal
-output or rely on interactive Python prompts. For the eventual standalone
-release, bundle a Python 3.11 executable and these backend modules in the app
-resources as described in that document. The source is a native macOS SwiftUI
-target: Mac Catalyst does not expose `Process`/`NSTask`, so it cannot launch a
-bundled Python backend without adding a permanent local service. The native
-target keeps this integration dependable without that extra complexity.
+The development app requires macOS 14 or later, Xcode or the Swift toolchain,
+and a working `python3` command. It runs the repository's `inventory_api.py`
+backend locally, so no service, account, or network connection is required for
+normal inventory work.
+
+### Run the app
+
+Open `RebootArchiveInventoryApp/` in Xcode and choose the macOS run
+destination, or build and run it from the repository root:
+
+```bash
+swift run --package-path RebootArchiveInventoryApp
+```
+
+On first launch, open **Settings** and choose the Reboot Archive repository
+folder. The app checks that the repository contains the required inventory
+files and the marker-protected regions in `collections.html` and `archive.html`
+before it enables inventory operations.
+
+For a distributable version, bundle a Python 3.11 executable plus
+`inventory_api.py` and `inventory_backend.py` in the app resources. The
+backend protocol is documented in [BACKEND_INTERFACE.md](BACKEND_INTERFACE.md).
+
+### What the app does
+
+- Shows an overview of active, inactive, and archived records, active stock
+  value, recent listings, and records that need photography or completion.
+- Provides searchable inventory and archive tables with the product ID, model,
+  price, condition, visibility, and media status.
+- Creates and edits listing records, including category, device details,
+  description, condition, price, external sale link, and visibility.
+- Imports cover images, additional photographs, and optional PDF condition
+  reports through the macOS file picker. Images can be reordered, previewed,
+  or removed before saving.
+- Previews a generated listing page within the app.
+- Makes listings visible or inactive, archives sold items with a date and sale
+  price, and can return archived listings as inactive records.
+- Regenerates one listing or the complete website, including the catalogue and
+  the protected collection and archive grids.
+- Audits listing JSON, media, generated pages, status consistency, and product
+  identifiers; shows dated inventory backups; and retains an activity log.
+
+### Publishing and GitHub Pages
+
+The **Publishing** section can regenerate the website, pull the selected
+repository from its configured Git remote, and push it to GitHub Pages. A
+push runs `git add .`, creates a commit using the message you provide, and
+pushes to the configured remote. Review the repository status before using it:
+the app will include all current changes in that repository, not only listing
+changes.
 
 ### Creating and editing listings
 
