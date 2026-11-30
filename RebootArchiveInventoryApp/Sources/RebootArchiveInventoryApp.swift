@@ -45,8 +45,15 @@ struct ContentView: View {
 
     var body: some View {
         NavigationSplitView {
-            List(AppSection.allCases, selection: $section) { item in
-                Label(item.rawValue, systemImage: item.symbol).tag(item)
+            VStack(spacing: 0) {
+                List(AppSection.allCases, selection: $section) { item in
+                    Label(item.rawValue, systemImage: item.symbol).tag(item)
+                }
+                if let activity = store.activity {
+                    Button { store.showingProgress = true } label: {
+                        VStack(alignment: .leading, spacing: 5) { HStack { ProgressView().controlSize(.small); Text(activity.title).lineLimit(1); Spacer(); Image(systemName: "chevron.up") }; ProgressView().progressViewStyle(.linear) }.font(.caption).padding(10)
+                    }.buttonStyle(.plain).background(.quaternary)
+                }
             }
             .navigationTitle("Reboot Archive")
         } detail: {
@@ -65,6 +72,7 @@ struct ContentView: View {
         .task { await store.reload() }
         .sheet(isPresented: $store.showEditor) { ListingEditor(listing: store.editorListing) }
         .sheet(isPresented: $store.showPushSheet) { GitPushSheet() }
+        .sheet(isPresented: $store.showingProgress) { ProgressDetailsView() }
         .sheet(isPresented: Binding(get: { store.previewURL != nil }, set: { if !$0 { store.previewURL = nil } })) {
             if let url = store.previewURL { ListingPagePreview(pageURL: url, repositoryURL: store.repository) }
         }
@@ -146,8 +154,10 @@ struct AuditView: View {
 
 struct PublishingView: View {
     @EnvironmentObject private var store: InventoryStore
-    var body: some View { VStack(alignment: .leading, spacing: 18) { Text("Publishing").font(.largeTitle.weight(.semibold)); Text("Generate every listing page and refresh only the protected inventory regions of the collection and archive pages.").foregroundStyle(.secondary); HStack { Button("Regenerate website", systemImage: "arrow.clockwise") { Task { await store.publish() } }.buttonStyle(.borderedProminent); Button("Push to GitHub Pages", systemImage: "arrow.up.to.line") { store.showPushSheet = true }.disabled(!store.repositoryValid) }; if !store.publishStatus.isEmpty { Text(store.publishStatus).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }; Spacer() }.padding(28) }
+    var body: some View { VStack(alignment: .leading, spacing: 18) { Text("Publishing").font(.largeTitle.weight(.semibold)); Text("Generate every listing page and refresh only the protected inventory regions of the collection and archive pages.").foregroundStyle(.secondary); HStack { Button("Regenerate website", systemImage: "arrow.clockwise") { Task { await store.publish() } }.buttonStyle(.borderedProminent); Button("Pull from GitHub Pages", systemImage: "arrow.down.to.line") { Task { await store.pullFromGitHub() } }.disabled(!store.repositoryValid); Button("Push to GitHub Pages", systemImage: "arrow.up.to.line") { store.showPushSheet = true }.disabled(!store.repositoryValid) }; if !store.publishStatus.isEmpty { Text(store.publishStatus).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }; Spacer() }.padding(28) }
 }
+
+struct ProgressDetailsView: View { @EnvironmentObject private var store: InventoryStore; @Environment(\.dismiss) private var dismiss; @State private var expanded = false; var body: some View { VStack(alignment: .leading, spacing: 16) { HStack { ProgressView(); Text(store.activity?.title ?? "No current action").font(.title3.weight(.semibold)); Spacer(); Button("Close") { dismiss() } }; DisclosureGroup("More Info", isExpanded: $expanded) { ScrollView { Text(store.activity?.details ?? "The action has completed.").font(.system(.body, design: .monospaced)).frame(maxWidth: .infinity, alignment: .leading).textSelection(.enabled) }.frame(minHeight: 180) }; Spacer() }.padding(24).frame(width: 520, height: 320) } }
 
 struct GitPushSheet: View {
     @EnvironmentObject private var store: InventoryStore

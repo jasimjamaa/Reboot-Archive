@@ -14,12 +14,13 @@ struct Dashboard { let active, inactive, archived, withoutPhotos, incomplete: In
 }
 struct AuditIssue: Identifiable { let id = UUID(); let severity, listing, message: String }
 struct Audit { let issues: [AuditIssue]; init(_ data: [String: Any]) { issues = (data["issues"] as? [[String: String]] ?? []).map { AuditIssue(severity: $0["severity"] ?? "warning", listing: $0["listing"] ?? "—", message: $0["message"] ?? "Unknown issue") } } }
+struct ActivityState { let title: String; var details: String }
 
 @MainActor final class InventoryStore: ObservableObject {
     @AppStorage("repositoryBookmark") private var repositoryBookmark = Data()
     @Published var repository = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
     @Published var repositoryValid = false; @Published var listings: [ListingSummary] = []; @Published var dashboard: Dashboard?; @Published var audit: Audit?
-    @Published var showEditor = false; @Published var editorListing: [String: Any]?; @Published var showPushSheet = false; @Published var previewURL: URL?; @Published var showingMessage = false; @Published var message = ""; @Published var publishStatus = ""; @Published var pushing = false
+    @Published var showEditor = false; @Published var editorListing: [String: Any]?; @Published var showPushSheet = false; @Published var previewURL: URL?; @Published var showingProgress = false; @Published var activity: ActivityState?; @Published var showingMessage = false; @Published var message = ""; @Published var publishStatus = ""; @Published var pushing = false
     init() { var stale = false; if !repositoryBookmark.isEmpty, let resolved = try? URL(resolvingBookmarkData: repositoryBookmark, bookmarkDataIsStale: &stale) { repository = resolved } }
     func selectRepository(_ result: Result<URL, Error>) { guard case .success(let url) = result else { return }; guard url.startAccessingSecurityScopedResource() else { return }; defer { url.stopAccessingSecurityScopedResource() }; repository = url; repositoryBookmark = (try? url.bookmarkData()) ?? Data(); Task { await reload() } }
     func reload() async { do { repositoryValid = true; let inventory = try await Backend.shared.call(repository: repository, operation: "listInventory"); listings = (inventory["listings"] as? [[String: Any]] ?? []).map(ListingSummary.init); dashboard = Dashboard(try await Backend.shared.call(repository: repository, operation: "dashboard")) } catch { repositoryValid = false; present(error) } }
@@ -33,22 +34,27 @@ struct Audit { let issues: [AuditIssue]; init(_ data: [String: Any]) { issues = 
         }
         previewURL = page
     }
-    func publish(_ id: String? = nil) async { do { var payload: [String: Any] = [:]; if let id { payload["productId"] = id }; let output = try await Backend.shared.call(repository: repository, operation: "regenerate", payload: payload); publishStatus = "Published \(output["count"] ?? 0) listing(s)."; await reload() } catch { present(error) } }
-    func runAudit() async { do { audit = Audit(try await Backend.shared.call(repository: repository, operation: "audit")) } catch { present(error) } }
+    func publish(_ id: String? = nil) async { startActivity("Regenerating website", "Starting Python publishing backend…"); await Task.yield(); do { var payload: [String: Any] = [:]; if let id { payload["productId"] = id }; let output = try await Backend.shared.call(repository: repository, operation: "regenerate", payload: payload); publishStatus = "Published \(output["count"] ?? 0) listing(s)."; finishActivity("Published \(output["count"] ?? 0) listing(s)."); await reload() } catch { failActivity(error) } }
+    func runAudit() async { startActivity("Auditing inventory", "Checking listing JSON, media, and generated pages…"); await Task.yield(); do { audit = Audit(try await Backend.shared.call(repository: repository, operation: "audit")); finishActivity("Audit completed.") } catch { failActivity(error) } }
     func showBackups() async { do { let data = try await Backend.shared.call(repository: repository, operation: "backups"); message = "Backups:\n" + ((data["backups"] as? [String]) ?? []).joined(separator: "\n"); showingMessage = true } catch { present(error) } }
     func pushToGitHub(message commitMessage: String) async {
         guard !commitMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             present(BackendError.response("Enter a commit message before pushing."))
             return
         }
-        pushing = true
+        pushing = true; startActivity("Pushing to GitHub Pages", "git add ."); await Task.yield()
         defer { pushing = false }
         do {
             let output = try Backend.shared.gitPush(repository: repository, commitMessage: commitMessage)
             publishStatus = "Pushed to GitHub Pages.\n\(output)"
+            finishActivity(output)
             await reload()
-        } catch { present(error) }
+        } catch { failActivity(error) }
     }
+    func pullFromGitHub() async { startActivity("Pulling from GitHub Pages", "git pull"); await Task.yield(); do { let output = try Backend.shared.gitPull(repository: repository); publishStatus = "Pulled from GitHub Pages.\n\(output)"; finishActivity(output); await reload() } catch { failActivity(error) } }
+    func startActivity(_ title: String, _ details: String) { activity = ActivityState(title: title, details: details) }
+    func finishActivity(_ details: String) { activity = nil; publishStatus = publishStatus.isEmpty ? details : publishStatus }
+    func failActivity(_ error: Error) { activity = nil; present(error) }
     func present(_ error: Error) { message = error.localizedDescription; showingMessage = true }
 }
 extension Notification.Name { static let openListing = Notification.Name("openListing") }
@@ -96,6 +102,10 @@ enum BackendError: LocalizedError { case response(String), timeout; var errorDes
             output.append(try runGit(arguments: arguments, repository: repository))
         }
         return output.filter { !$0.isEmpty }.joined(separator: "\n")
+    }
+    func gitPull(repository: URL) throws -> String {
+        guard FileManager.default.fileExists(atPath: repository.appendingPathComponent(".git").path) else { throw BackendError.response("The selected folder is not a Git repository.") }
+        return try runGit(arguments: ["pull"], repository: repository)
     }
     private func gitConfiguration(_ key: String, repository: URL) -> String? {
         let process = Process()

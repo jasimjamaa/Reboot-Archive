@@ -10,14 +10,18 @@
 		A00000000000000000000010 /* RebootArchiveInventoryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000002 /* RebootArchiveInventoryApp.swift */; };
 		A00000000000000000000011 /* InventoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000003 /* InventoryStore.swift */; };
 		A00000000000000000000012 /* ListingEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000004 /* ListingEditor.swift */; };
+		F7FAA0A330BE1C0800719792 /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F7FAA0A230BE1C0800719792 /* Media.xcassets */; };
+		F7FAA0A530BE1C8C00719792 /* Icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = F7FAA0A430BE1C8C00719792 /* Icon.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A00000000000000000000001 /* .app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = .app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000001 /* RebootArchiveInventory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = RebootArchiveInventory.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00000000000000000000002 /* RebootArchiveInventoryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RebootArchiveInventoryApp.swift; sourceTree = "<group>"; };
 		A00000000000000000000003 /* InventoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryStore.swift; sourceTree = "<group>"; };
 		A00000000000000000000004 /* ListingEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListingEditor.swift; sourceTree = "<group>"; };
 		A00000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F7FAA0A230BE1C0800719792 /* Media.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Media.xcassets; path = Resources/Media.xcassets; sourceTree = "<group>"; };
+		F7FAA0A430BE1C8C00719792 /* Icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Icon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -34,7 +38,7 @@
 		A00000000000000000000007 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A00000000000000000000001 /* .app */,
+				A00000000000000000000001 /* RebootArchiveInventory.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -42,6 +46,8 @@
 		A00000000000000000000008 = {
 			isa = PBXGroup;
 			children = (
+				F7FAA0A230BE1C0800719792 /* Media.xcassets */,
+				F7FAA0A430BE1C8C00719792 /* Icon.icon */,
 				A00000000000000000000006 /* Sources */,
 				A00000000000000000000005 /* Info.plist */,
 				A00000000000000000000007 /* Products */,
@@ -56,6 +62,7 @@
 			buildConfigurationList = A00000000000000000000014 /* Build configuration list for PBXNativeTarget "RebootArchiveInventory" */;
 			buildPhases = (
 				A00000000000000000000009 /* Sources */,
+				F7FAA0A330BE17E400719792 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -63,7 +70,7 @@
 			);
 			name = RebootArchiveInventory;
 			productName = RebootArchiveInventory;
-			productReference = A00000000000000000000001 /* .app */;
+			productReference = A00000000000000000000001 /* RebootArchiveInventory.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -99,6 +106,18 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		F7FAA0A330BE17E400719792 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F7FAA0A530BE1C8C00719792 /* Icon.icon in Resources */,
+				F7FAA0A330BE1C0800719792 /* Media.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		A00000000000000000000009 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -116,6 +135,8 @@
 		A00000000000000000000015 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Icon.icon;
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]" = Icon.icon;
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -123,11 +144,13 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "RA Inventory Manager";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.rebootarchive.inventory;
-				PRODUCT_NAME = RebootArchiveInventory;
 				PRODUCT_MODULE_NAME = RebootArchiveInventory;
+				PRODUCT_NAME = RebootArchiveInventory;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
@@ -137,6 +160,8 @@
 		A00000000000000000000016 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Icon.icon;
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]" = Icon.icon;
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -144,11 +169,13 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "RA Inventory Manager";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.rebootarchive.inventory;
-				PRODUCT_NAME = RebootArchiveInventory;
 				PRODUCT_MODULE_NAME = RebootArchiveInventory;
+				PRODUCT_NAME = RebootArchiveInventory;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;

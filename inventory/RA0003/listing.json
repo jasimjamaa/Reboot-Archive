@@ -21,7 +21,7 @@
   "RAM (optional value)": null,
   "Price (in GBP)": 75.0,
   "eBay link": "https://www.ebay.co.uk/itm/960246819171",
-  "Condition report PDF (optional value)": "",
+  "Condition report PDF (optional value)": "condition-report.pdf",
   "Status": "available",
   "Active": true
 }

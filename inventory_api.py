@@ -36,6 +36,8 @@ def dispatch(request: dict[str, Any]) -> dict[str, Any]:
             "setVisibility": lambda: backend.set_visibility(str(payload["productId"]), bool(payload["active"])),
             "archiveListing": lambda: backend.archive_listing(str(payload["productId"]), str(payload["soldDate"]), payload.get("salePrice")),
             "addMedia": lambda: backend.add_media(str(payload["productId"]), payload.get("cover"), payload.get("images", []), payload.get("report")),
+            "removeMedia": lambda: backend.remove_media(str(payload["productId"]), str(payload["filename"])),
+            "reorderMedia": lambda: backend.reorder_media(str(payload["productId"]), payload.get("images", [])),
             "regenerate": lambda: backend.regenerate(payload.get("productId")),
             "dashboard": backend.dashboard,
             "audit": backend.audit,

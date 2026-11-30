@@ -212,6 +212,42 @@ class InventoryBackend:
         publisher.save_listing(self._validate_record(data, product_id))
         return self.get_listing(product_id)
 
+    def remove_media(self, product_id: str, filename: str) -> dict[str, Any]:
+        """Remove one explicitly selected, currently referenced media file."""
+        self._backup(f"before-remove-media-{product_id}")
+        data = self._read_listing(product_id)
+        folder = self._listing_path(product_id)
+        safe_name = Path(filename).name
+        if safe_name != filename:
+            raise InventoryError("Media filename must not include a path.")
+        if safe_name == data.get("Cover image"):
+            data["Cover image"] = ""
+        elif safe_name in data.get("Additional images", []):
+            data["Additional images"] = [
+                image for image in data["Additional images"] if image != safe_name
+            ]
+        elif safe_name == data.get("Condition report PDF (optional value)"):
+            data["Condition report PDF (optional value)"] = ""
+        else:
+            raise InventoryError("That file is not referenced by this listing.")
+        target = folder / safe_name
+        if target.is_file():
+            target.unlink()
+        publisher.save_listing(self._validate_record(data, product_id))
+        return self.get_listing(product_id)
+
+    def reorder_media(self, product_id: str, images: list[str]) -> dict[str, Any]:
+        """Persist a reorder of the existing additional photographs only."""
+        self._backup(f"before-reorder-media-{product_id}")
+        data = self._read_listing(product_id)
+        current = [str(image) for image in data.get("Additional images", [])]
+        requested = [Path(str(image)).name for image in images]
+        if len(requested) != len(current) or set(requested) != set(current):
+            raise InventoryError("Photo reorder must include every existing additional photograph exactly once.")
+        data["Additional images"] = requested
+        publisher.save_listing(self._validate_record(data, product_id))
+        return self.get_listing(product_id)
+
     def regenerate(self, product_id: str | None = None) -> dict[str, Any]:
         self._backup("before-publish")
         ids = [product_id] if product_id else [item["Product ID"] for item in publisher.all_listings()]
