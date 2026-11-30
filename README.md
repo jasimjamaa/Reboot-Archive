@@ -55,6 +55,23 @@ The manager presents an interactive menu with these options:
 8. Regenerate a listing page from its saved data.
 9. Exit.
 
+## macOS inventory application
+
+`RebootArchiveInventoryApp/` contains the native SwiftUI management app. It is
+a development Swift package, so it can be opened directly in Xcode or built
+from Terminal with `swift build --package-path RebootArchiveInventoryApp`.
+Choose the Reboot Archive repository in **Settings**; the app validates the
+marker-protected website pages before it enables operations.
+
+The app uses `inventory_api.py` as a JSON-lines process interface, documented
+in [BACKEND_INTERFACE.md](BACKEND_INTERFACE.md). It does not parse terminal
+output or rely on interactive Python prompts. For the eventual standalone
+release, bundle a Python 3.11 executable and these backend modules in the app
+resources as described in that document. The source is a native macOS SwiftUI
+target: Mac Catalyst does not expose `Process`/`NSTask`, so it cannot launch a
+bundled Python backend without adding a permanent local service. The native
+target keeps this integration dependable without that extra complexity.
+
 ### Creating and editing listings
 
 The guided workflow asks for the listing title, category, device family and model, description, condition, optional storage and memory details, price, eBay URL, photographs, and an optional PDF condition report. On macOS, it opens the system file picker for images and PDFs; on other systems, enter file paths when prompted.

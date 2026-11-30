@@ -150,6 +150,17 @@ def money(value) -> str:
         return f"£{value}"
 
 
+def description_to_html(description: str) -> str:
+    """Render plain-text listing copy as escaped paragraphs and explicit line breaks."""
+    paragraphs = []
+    line_break = "<br>\n              "
+    for paragraph in re.split(r"\n\s*\n", description.strip()):
+        lines = [esc(line) for line in paragraph.splitlines()]
+        if lines:
+            paragraphs.append(f"            <p>{line_break.join(lines)}</p>")
+    return "\n".join(paragraphs) or "<p>Description coming soon.</p>"
+
+
 # Legacy embedded-template implementation removed.
 
 
@@ -194,14 +205,7 @@ def product_page(data: dict, folder: Path) -> str:
             '          <div class="photo-empty">Photography for this piece is being prepared.</div>'
         )
 
-    description_html = (
-        "\n".join(
-            f"            <p>{esc(paragraph)}</p>"
-            for paragraph in re.split(r"\n\s*\n", description.strip())
-            if paragraph.strip()
-        )
-        or "<p>Description coming soon.</p>"
-    )
+    description_html = description_to_html(description)
     specs = []
     for label, key in (
         ("Series", "Device Series"),

@@ -1,0 +1,39 @@
+{
+  "" : {
+    "diagnostics" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventory-primary.dia",
+    "emit-module-dependencies" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventory-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventory-primary-emit-module.dia",
+    "pch" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventory-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventory-primary.swiftdeps"
+  },
+  "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/Sources/InventoryStore.swift" : {
+    "const-values" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/InventoryStore.swiftconstvalues",
+    "dependencies" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/InventoryStore.d",
+    "diagnostics" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/InventoryStore.dia",
+    "index-unit-output-path" : "/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/InventoryStore.o",
+    "llvm-bc" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/InventoryStore.bc",
+    "object" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/InventoryStore.o",
+    "swift-dependencies" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/InventoryStore.swiftdeps",
+    "swiftmodule" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/InventoryStore~partial.swiftmodule"
+  },
+  "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/Sources/ListingEditor.swift" : {
+    "const-values" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/ListingEditor.swiftconstvalues",
+    "dependencies" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/ListingEditor.d",
+    "diagnostics" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/ListingEditor.dia",
+    "index-unit-output-path" : "/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/ListingEditor.o",
+    "llvm-bc" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/ListingEditor.bc",
+    "object" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/ListingEditor.o",
+    "swift-dependencies" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/ListingEditor.swiftdeps",
+    "swiftmodule" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/ListingEditor~partial.swiftmodule"
+  },
+  "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/Sources/RebootArchiveInventoryApp.swift" : {
+    "const-values" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventoryApp.swiftconstvalues",
+    "dependencies" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventoryApp.d",
+    "diagnostics" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventoryApp.dia",
+    "index-unit-output-path" : "/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventoryApp.o",
+    "llvm-bc" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventoryApp.bc",
+    "object" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventoryApp.o",
+    "swift-dependencies" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventoryApp.swiftdeps",
+    "swiftmodule" : "/Users/jasimjamaa/Reboot-Archive/RebootArchiveInventoryApp/.build/out/Intermediates.noindex/RebootArchiveInventory.build/Debug/RebootArchiveInventory-p.build/Objects-normal/arm64/RebootArchiveInventoryApp~partial.swiftmodule"
+  }
+}
