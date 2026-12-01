@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ee" />
+    <meta
+      name="description"
+      content="Explore the Reboot Archive collection of vintage Apple computers, portables, music players, and accessories."
+    />
+    <link rel="icon" type="image/png" href="favicon-collapsed.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>The Collection — Reboot Archive</title>
+    <link rel="stylesheet" href="Assets/CSS/collections.css" />
+    <link rel="stylesheet" href="navigation.css" />
+    <link rel="stylesheet" href="listing-search.css?v=3" />
+    <script src="navigation.js" defer></script>
+    <script src="listing-search.js?v=7" defer></script>
+  </head>
+  <body>
+    <div class="announcement">A second life for the objects that changed everything</div>
+    <header class="nav">
+      <a class="brand" href="index.html"
+        ><img src="favicon-collapsed.png" alt="" /><span
+          ><strong>Reboot Archive</strong><span>Vintage Apple, reimagined</span></span
+        ></a
+      >
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="collections.html" aria-current="page">The collection</a
+        ><a href="story.html">Our story</a><a href="explore.html">Explore</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <div class="eyebrow">Chosen, checked, and ready again</div>
+          <h1>The collection</h1>
+        </div>
+        <p>
+          Iconic Apple design, gathered across eras. Browse restored finds, collector pieces, and
+          familiar favorites with a little more life in them.
+        </p>
+      </section>
+      <section
+        class="listing-controls"
+        data-listing-search
+        data-listing-status="available"
+        aria-label="Search and filter the collection"
+      >
+        <input
+          class="listing-search"
+          type="search"
+          placeholder="Search title, device series, or model"
+          aria-label="Search the collection"
+        />
+        <div class="listing-filter">
+          <button
+            class="listing-filter-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="collection-filter-panel"
+          >
+            Filter
+          </button>
+          <div class="listing-filter-panel" id="collection-filter-panel" hidden>
+            <fieldset class="filter-group">
+              <label for="collection-category">By category</label
+              ><select id="collection-category" name="category"></select>
+            </fieldset>
+            <fieldset class="filter-group">
+              <label for="collection-series">By device series</label
+              ><select id="collection-series" name="series"></select>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend>Price range</legend>
+              <label class="filter-check"
+                ><input name="price-all-enabled" type="checkbox" /> Enable both price limits</label
+              >
+              <div class="price-bound">
+                <label class="filter-check"
+                  ><input name="min-enabled" type="checkbox" /> Minimum price</label
+                ><input name="min-price" type="range" aria-label="Minimum price" /><input
+                  name="min-value"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  aria-label="Minimum price in pounds"
+                />
+              </div>
+              <div class="price-bound">
+                <label class="filter-check"
+                  ><input name="max-enabled" type="checkbox" /> Maximum price</label
+                ><input name="max-price" type="range" aria-label="Maximum price" /><input
+                  name="max-value"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  aria-label="Maximum price in pounds"
+                />
+              </div>
+            </fieldset>
+            <button class="listing-reset" type="button">Clear filters</button>
+          </div>
+        </div>
+        <select class="listing-sort" aria-label="Sort listings">
+          <option value="product-id">Sort: product ID</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+        <span class="listing-count" aria-live="polite">Loading listings</span>
+      </section>
+      <section class="grid" aria-label="Products">
+        <!-- INVENTORY:START -->
+        <a
+          class="card"
+          data-product-id="RA0002"
+          data-category="portable"
+          href="../inventory/RA0002/listing.html"
+          ><div class="visual">
+            <span class="tag">Curated vintage</span
+            ><img
+              src="../inventory/RA0002/cover.png"
+              alt="iPhone SE (2nd Generation) – Black, 64GB, Good condition"
+              loading="lazy"
+            />
+          </div>
+          <div class="details">
+            <div>
+              iPhone SE (2nd Generation) – Black, 64GB, Good condition<small
+                >iPhone · iPhone SE (2nd Generation)</small
+              >
+            </div>
+            <span class="price">£50.00</span>
+          </div></a
+        >
+        <a
+          class="card"
+          data-product-id="RA0003"
+          data-category="music"
+          href="../inventory/RA0003/listing.html"
+          ><div class="visual">
+            <span class="tag">Curated vintage</span
+            ><img
+              src="../inventory/RA0003/cover.jpeg"
+              alt="iPod Classic (6th Generation) – Silver"
+              loading="lazy"
+            />
+          </div>
+          <div class="details">
+            <div>
+              iPod Classic (6th Generation) – Silver<small
+                >iPod · iPod Classic (6th Generation)</small
+              >
+            </div>
+            <span class="price">£75.00</span>
+          </div></a
+        >
+        <!-- INVENTORY:END -->
+      </section>
+      <p class="note">Not obsolete. Just iconic.</p>
+    </main>
+    <footer>
+      <div class="footer">
+        <div>
+          <a class="brand" href="index.html"
+            ><img src="favicon.png" alt="" /><span
+              ><strong>Reboot Archive</strong><span>Vintage Apple, reimagined</span></span
+            ></a
+          >
+          <p>Thoughtfully found. Ready for another life.</p>
+        </div>
+        <div class="footer-links">
+          <a href="collections.html">Shop</a><a href="archive.html">The Archive</a
+          ><a href="story.html">Our story</a><a href="testing.html">How we test</a
+          ><a href="mailto:hello@rebootarchive.store">Get in touch</a
+          ><a href="https://ebay.io/m/O9m6Ga">eBay &#8599;&#65038;</a>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Reboot Archive · A home for the things we keep</div>
+    </footer>
+    <div class="toast" role="status">Your archive is looking good. New pieces soon.</div>
+  </body>
+</html>

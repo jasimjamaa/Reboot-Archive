@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ee" />
+    <meta
+      name="description"
+      content="An interactive history of every iPhone generation, from 2007 onward."
+    />
+    <link rel="icon" type="image/png" href="favicon-collapsed.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>iPhone Timeline — Reboot Archive</title>
+    <link rel="stylesheet" href="Assets/CSS/timeline.css" />
+    <link rel="stylesheet" href="navigation.css" />
+    <script src="navigation.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">A living record of a design icon · 2007—2026</div>
+    <header class="nav">
+      <a class="brand" href="index.html"
+        ><img src="favicon-collapsed.png" alt="" /><span
+          ><strong>Reboot Archive</strong><span>Vintage Apple, reimagined</span></span
+        ></a
+      >
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="collections.html">The collection</a><a href="story.html">Our story</a
+        ><a href="explore.html">Explore</a
+        ><a href="timeline.html" aria-current="page">iPhone timeline</a
+        ><a href="ipod-timeline.html">iPod timeline</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <div class="eyebrow">An interactive chronology</div>
+          <h1>iPhone,<br />in its time.</h1>
+        </div>
+        <p>
+          From aluminium and glass to a device that unfolds into a canvas. Explore the forms, ideas
+          and turning points that shaped the iPhone. Select any entry to open its archive note.
+        </p>
+      </section>
+      <div class="timeline-controls" aria-label="Timeline navigation">
+        <div class="year-readout" aria-live="polite">2007</div>
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-bar"></div>
+        </div>
+        <nav class="year-jumps" aria-label="Jump to year"></nav>
+      </div>
+      <section class="timeline" id="timeline" aria-label="iPhone history timeline"></section>
+      <section class="sources">
+        <h2>About this record</h2>
+        <p>
+          Release dates refer to first availability in the United States. Prices are original US
+          starting prices where documented and may reflect carrier contracts for early iPhones.
+          Display sizes and original iOS versions are model-specific; “varies” marks families whose
+          members differed. Later products are included only where announced by Apple.
+        </p>
+        <p>
+          Primary references:
+          <a href="https://www.apple.com/newsroom/archive/iphone/">Apple Newsroom iPhone archive</a
+          >, Apple product announcements and Apple technical specifications. For Historical product
+          images use fixed, per-model records. Image and source links are intentionally left blank
+          for archive curation.
+        </p>
+        <p>
+          Latest verified catalogue endpoint: iPhone 18 Pro and iPhone Duo, announced September 9,
+          2026. The current Apple Newsroom archive lists both announcements and the Duo’s October 23
+          availability.
+        </p>
+      </section>
+    </main>
+    <footer class="footer">
+      <a href="index.html">← Back to Reboot Archive</a
+      ><span>Preserving technology worth remembering</span>
+    </footer>
+    <script src="Assets/JavaScript/timeline.js" defer></script>
+  </body>
+</html>

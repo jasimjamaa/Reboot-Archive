@@ -1,4 +1,26 @@
+# macOS and editor state
 .DS_Store
+*.xcuserstate
+xcuserdata/
+
+# Xcode and Swift build output
+.build/
+DerivedData/
+build/
+*.xcarchive/
+
+# Python and JavaScript tooling output
 .ruff_cache/
 __pycache__/
+*.py[cod]
 node_modules/
+
+# Inventory Manager backups are created locally and can be regenerated or restored.
+inventory/backups/
+
+# Release artifacts are stored locally; source projects remain versioned.
+Applications/Releases/*.app/
+Applications/Releases/*.ipa
+
+# Preserved nested Git metadata is local-only; application source is tracked normally.
+Other/*.git/
