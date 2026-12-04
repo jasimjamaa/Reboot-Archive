@@ -35,6 +35,18 @@
       "Status": "available",
       "Active": true,
       "Archived": false
+    },
+    {
+      "Product ID": "RA0004",
+      "Catalog URL": "../inventory/RA0004/listing.html",
+      "Title": "iPhone SE (1st Generation) – Silver",
+      "Category": "Portable",
+      "Device Series": "iPhone",
+      "Device Model": "iPhone SE (1st Generation)",
+      "Price (in GBP)": 40.0,
+      "Status": "available",
+      "Active": true,
+      "Archived": false
     }
   ]
 }
