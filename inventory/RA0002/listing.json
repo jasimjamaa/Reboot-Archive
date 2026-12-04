@@ -20,9 +20,12 @@
   ],
   "Storage (optional value)": "64GB",
   "RAM (optional value)": null,
-  "Price (in GBP)": 50.0,
+  "Price (in GBP)": 30.0,
   "eBay link": "https://www.ebay.co.uk/itm/960246935149",
   "Condition report PDF (optional value)": "condition-report.pdf",
-  "Status": "available",
-  "Active": true
+  "Status": "sold",
+  "Active": false,
+  "Archived": true,
+  "Date sold": "2026-12-03",
+  "Sale price (in GBP)": 30.0
 }

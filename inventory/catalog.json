@@ -19,10 +19,10 @@
       "Category": "Portable",
       "Device Series": "iPhone",
       "Device Model": "iPhone SE (2nd Generation)",
-      "Price (in GBP)": 50.0,
-      "Status": "available",
-      "Active": true,
-      "Archived": false
+      "Price (in GBP)": 30.0,
+      "Status": "sold",
+      "Active": false,
+      "Archived": true
     },
     {
       "Product ID": "RA0003",
